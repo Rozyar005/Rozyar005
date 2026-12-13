@@ -1,0 +1,10 @@
+<!-- @dsCard group="Page, in order" height=1790 width=862 subtitle="03-projects · 830×1742 · five paper objects" -->
+<div id="root" style="padding:16px;background:var(--github-ground)"></div>
+<script>
+(function(){
+  var root=document.getElementById('root');
+  function draw(){root.innerHTML=Regency.projects();}
+  draw();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>

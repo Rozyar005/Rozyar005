@@ -1,0 +1,10 @@
+<!-- @dsCard group="Page, in order" height=560 width=862 subtitle="01-header · 830×520 · quill-written name, blooming wisteria, drifting petals" -->
+<div id="root" style="padding:16px;background:var(--github-ground)"></div>
+<script>
+(function(){
+  var root=document.getElementById('root');
+  function draw(){root.innerHTML=Regency.header();Regency.writeOn(root,'hname','hnmpath','hquill',{begin:2,dur:3});}
+  draw();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>

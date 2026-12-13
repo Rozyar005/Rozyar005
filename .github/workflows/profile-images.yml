@@ -1,0 +1,63 @@
+# Redraws the dance card (05-numbers), the contribution garden (06-garden) and the purple snake,
+# light and dark, from the real contribution calendar, and publishes them on the `output` branch, so main keeps
+# only hand-made commits. The README shows them from that branch.
+name: Profile images
+on:
+  schedule:
+    - cron: "17 2 * * *"   # every day at 02:17 UTC (05:17 Baghdad)
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: profile-images
+  cancel-in-progress: true
+jobs:
+  draw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the drawing tools
+        run: |
+          pip install playwright==1.49.1 fonttools==4.55.3 brotli==1.1.0
+          python -m playwright install --with-deps chromium
+      - name: Read the contribution calendar
+        # Private contributions count because the profile shows them; no personal token needed.
+        run: python design/assets/Build/fetch_contributions.py --user Rozyar005 --since 2024-10-01 --out data.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Draw the dance card and the garden
+        run: python design/assets/Build/export_svgs.py --ds design --out dist --data data.json --only 05-numbers,06-garden
+      - name: Draw the purple snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-light.svg?palette=github-light&color_snake=#6A2C57&color_dots=#F3E9F6,#DCC6EA,#C9A0DC,#8A63B0,#5E3F86
+            dist/snake-dark.svg?palette=github-dark&color_snake=#E0A5CF&color_dots=#1C1228,#5E3F86,#7C5AA6,#9B76C0,#C9A0DC
+      - name: Shade the snake from head to tail
+        run: |
+          python - <<'PY'
+          shades = {"dist/snake-light.svg": ["#6A2C57", "#8E4585", "#B06A9A", "#B57EDC"],
+                    "dist/snake-dark.svg": ["#E0A5CF", "#C27CAC", "#B57EDC", "#9273B8"]}
+          for path, colours in shades.items():
+              svg = open(path).read()
+              rules = "".join(f".s.s{i}{{fill:{c}}}" for i, c in enumerate(colours))
+              assert svg.count("</style>") == 1, path
+              open(path, "w").write(svg.replace("</style>", rules + "</style>"))
+          PY
+      - name: Publish them on the output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          author: Rozyar005 <rozyarjamalsaida@gmail.com>
+          committer: Rozyar005 <rozyarjamalsaida@gmail.com>
+          commit_message: Redraw the dance card, the garden and the snake
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

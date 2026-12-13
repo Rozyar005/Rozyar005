@@ -1,0 +1,15 @@
+<!-- @dsCard group="Page, in order" height=5400 width=1300 subtitle="The whole README, desktop column (830px) beside phone (360px), in the current theme" -->
+<div id="root" style="display:flex;gap:48px;align-items:flex-start;padding:24px;background:var(--github-ground);font-family:var(--font-text)"></div>
+<script>
+(function(){
+  var root=document.getElementById('root');
+  function col(w,label){var c='<div style="width:'+w+'px;flex:none"><div style="font:600 14px/1 system-ui,sans-serif;color:var(--ink-faint);margin:0 0 12px">'+label+'</div>';
+    var parts=[Regency.header(),Regency.intro(),Regency.projects(),Regency.toolkit(),Regency.numbers(),Regency.garden(),
+      '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><div style="width:'+Math.min(300,w/2-8)+'px">'+Regency.button('email')+'</div><div style="width:'+Math.min(300,w/2-8)+'px">'+Regency.button('linkedin')+'</div></div>',
+      Regency.signoff()];
+    return c+parts.map(function(s){return '<div style="margin:0 0 16px">'+s+'</div>';}).join('')+'</div>';}
+  function draw(){root.innerHTML=col(830,'Desktop · 830px column')+col(360,'Phone · 360px column');}
+  draw();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>

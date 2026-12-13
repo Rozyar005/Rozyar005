@@ -1,0 +1,10 @@
+<!-- @dsCard group="Page, in order" height=340 width=862 subtitle="02-intro · 830×300 · a letter whose line changes every 3.5 s" -->
+<div id="root" style="padding:16px;background:var(--github-ground)"></div>
+<script>
+(function(){
+  var root=document.getElementById('root');
+  function draw(){root.innerHTML=Regency.intro();}
+  draw();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>

@@ -1,0 +1,10 @@
+<!-- @dsCard group="Page, in order" height=340 width=862 subtitle="08-signoff · 830×300 · signature, wax seal" -->
+<div id="root" style="padding:16px;background:var(--github-ground)"></div>
+<script>
+(function(){
+  var root=document.getElementById('root');
+  function draw(){root.innerHTML=Regency.signoff();Regency.writeOn(root,'ssig','ssgpath','squill',{begin:.8,dur:2.2});}
+  draw();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>

@@ -1,0 +1,10 @@
+<!-- @dsCard group="Page, in order" height=170 width=862 subtitle="07-email-button · 07-linkedin-button · 400×110 each, shown at width 300" -->
+<div id="root" style="padding:24px 16px;background:var(--github-ground);display:flex;gap:16px;justify-content:center;flex-wrap:wrap"></div>
+<script>
+(function(){
+  var root=document.getElementById('root');
+  function draw(){root.innerHTML='<div style="width:300px">'+Regency.button('email')+'</div><div style="width:300px">'+Regency.button('linkedin')+'</div>';}
+  draw();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>

@@ -1,0 +1,10 @@
+<!-- @dsCard group="Page, in order" height=1210 width=862 subtitle="04-toolkit · 830×1166 · a cabinet of gilt cameos" -->
+<div id="root" style="padding:16px;background:var(--github-ground)"></div>
+<script>
+(function(){
+  var root=document.getElementById('root');
+  function draw(){root.innerHTML=Regency.toolkit();}
+  draw();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>

@@ -1,0 +1,122 @@
+/* Regency Lavender — generated from tokens.json */
+:root, [data-theme="light"] {
+  --paper: #fbf6f1;
+  --paper-blush: #f6ecf1;
+  --paper-shade: #e9dce6;
+  --press: #ffffffbf;
+  --shadow-ink: #2e1f3a;
+  --github-ground: #ffffff;
+  --ink: #2e1f3a;
+  --ink-soft: #5a4669;
+  --ink-faint: #8e7c9b;
+  --royal: #6b4597;
+  --plum: #8e4585;
+  --gilt: #9c7a45;
+  --gilt-light: #c9a961;
+  --gilt-highlight: #f3e5b8;
+  --gilt-shadow: #6e5428;
+  --wisteria-100: #f3e9f6;
+  --wisteria-200: #dcc6ea;
+  --wisteria-300: #c9a0dc;
+  --wisteria-400: #a981c9;
+  --wisteria-500: #8a63b0;
+  --wisteria-600: #5e3f86;
+  --nectar: #f2e4b5;
+  --lavender: #b57edc;
+  --lavender-bud: #7e5ba6;
+  --lavender-calyx: #77678b;
+  --lilac: #c8a2c8;
+  --thistle: #d8bfd8;
+  --blush: #e8c4cf;
+  --sage-100: #e3e8da;
+  --sage-300: #aebb9e;
+  --sage-500: #7f8f6e;
+  --sage-700: #4f5e45;
+  --bark: #6e5a4e;
+  --wax: #6a2c57;
+  --wax-highlight: #b06a9a;
+  --wax-shadow: #3a1230;
+  --on-wax: #f3e5b8;
+  --shadow-paper: 0 1px 0 #ffffff, 0 8px 22px #2e1f3a1f;
+  --shadow-seal: 0 3px 6px #3a123059;
+}
+[data-theme="dark"] {
+  --paper: #2a1b3d;
+  --paper-blush: #33223f;
+  --paper-shade: #1c1228;
+  --press: #00000073;
+  --shadow-ink: #000000;
+  --github-ground: #0d1117;
+  --ink: #f4eaf2;
+  --ink-soft: #d6c5dd;
+  --ink-faint: #9d89aa;
+  --royal: #cda8e2;
+  --plum: #e0a5cf;
+  --gilt: #c9a961;
+  --gilt-light: #e3cb8c;
+  --gilt-highlight: #fbf0cc;
+  --gilt-shadow: #8c6f3d;
+  --wisteria-100: #e9daf1;
+  --wisteria-200: #dac0ea;
+  --wisteria-300: #c9a0dc;
+  --wisteria-400: #b38ed3;
+  --wisteria-500: #9b76c0;
+  --wisteria-600: #7c5aa6;
+  --nectar: #f2e4b5;
+  --lavender: #b57edc;
+  --lavender-bud: #9273b8;
+  --lavender-calyx: #8e7da3;
+  --lilac: #c8a2c8;
+  --thistle: #6e5583;
+  --blush: #c994a8;
+  --sage-100: #3b4535;
+  --sage-300: #8a9b7a;
+  --sage-500: #a9b89a;
+  --sage-700: #c4cfb8;
+  --bark: #a28c7c;
+  --wax: #7a3466;
+  --wax-highlight: #c27cac;
+  --wax-shadow: #2a0b22;
+  --on-wax: #f3e5b8;
+  --shadow-paper: 0 1px 0 #ffffff14, 0 10px 26px #00000066;
+  --shadow-seal: 0 3px 8px #000000a6;
+}
+:root {
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 36px;
+  --space-5: 48px;
+  --page-width: 830px;
+  --radius-none: 0px;
+  --radius-card: 3px;
+  --radius-stamp: 999px;
+  --font-display: "Bodoni Moda", "Playfair Display", Didot, serif;
+  --font-script: "Pinyon Script", "Italianno", cursive;
+  --font-text: "Cormorant Garamond", Garamond, serif;
+  --font-fell: "IM Fell English", Georgia, serif;
+  --font-fellsc: "IM Fell English SC", Georgia, serif;
+  --font-masthead: "UnifrakturMaguntia", serif;
+}
+.display-title { font-family: var(--font-display); font-size: 46px; line-height: 52px; font-weight: 500; font-style: italic; }
+.display-figure { font-family: var(--font-display); font-size: 56px; line-height: 60px; font-weight: 700; }
+.cover-name { font-family: var(--font-display); font-size: 96px; line-height: 92px; font-weight: 500; font-style: italic; }
+.script-name { font-family: var(--font-script); font-size: 112px; line-height: 112px; font-weight: 400; }
+.script-signature { font-family: var(--font-script); font-size: 80px; line-height: 84px; font-weight: 400; }
+.lede { font-family: var(--font-text); font-size: 36px; line-height: 44px; font-weight: 600; font-style: italic; }
+.body { font-family: var(--font-text); font-size: 26px; line-height: 34px; font-weight: 600; }
+.label { font-family: var(--font-text); font-size: 20px; line-height: 24px; font-weight: 700; }
+.greeting { font-family: var(--font-fell); font-size: 30px; line-height: 36px; font-weight: 400; font-style: italic; }
+.kicker { font-family: var(--font-fellsc); font-size: 24px; line-height: 28px; font-weight: 400; letter-spacing: 0.12em; }
+.masthead { font-family: var(--font-masthead); font-size: 40px; line-height: 44px; font-weight: 400; }
+@font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-garamond-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "IM Fell English"; src: url("fonts/im-fell-english-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "IM Fell English"; src: url("fonts/im-fell-english-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IM Fell English SC"; src: url("fonts/im-fell-english-sc-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pinyon Script"; src: url("fonts/pinyon-script-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "UnifrakturMaguntia"; src: url("fonts/unifrakturmaguntia-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
