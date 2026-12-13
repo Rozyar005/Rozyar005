@@ -1,5 +1,5 @@
 <!-- Regency Lavender. The design system is in design/ and the pictures in assets/ are exported from it
-     (design/assets/Build/export_svgs.py; never hand-edit them). 05-numbers, 06-garden and the snake are redrawn every day
+     (design/assets/Build/export_svgs.py; never hand-edit them). 05-numbers and the snake are redrawn every day
      by .github/workflows/profile-images.yml and served from the output branch. -->
 
 <picture>
@@ -25,11 +25,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Rozyar005/Rozyar005/output/05-numbers-dark.svg">
   <img src="https://raw.githubusercontent.com/Rozyar005/Rozyar005/output/05-numbers-light.svg" width="100%" alt="Dance card: my total contributions, current streak and longest streak, redrawn every day.">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Rozyar005/Rozyar005/output/06-garden-dark.svg">
-  <img src="https://raw.githubusercontent.com/Rozyar005/Rozyar005/output/06-garden-light.svg" width="100%" alt="The Contribution Garden: my past year of contributions as a flower bed, one plant per day.">
 </picture>
 
 <picture>

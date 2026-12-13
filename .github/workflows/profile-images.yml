@@ -1,4 +1,4 @@
-# Redraws the dance card (05-numbers), the contribution garden (06-garden) and the purple snake,
+# Redraws the dance card (05-numbers) and the purple snake,
 # light and dark, from the real contribution calendar, and publishes them on the `output` branch, so main keeps
 # only hand-made commits. The README shows them from that branch.
 name: Profile images
@@ -31,8 +31,8 @@ jobs:
         run: python design/assets/Build/fetch_contributions.py --user Rozyar005 --since 2024-10-01 --out data.json
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Draw the dance card and the garden
-        run: python design/assets/Build/export_svgs.py --ds design --out dist --data data.json --only 05-numbers,06-garden
+      - name: Draw the dance card
+        run: python design/assets/Build/export_svgs.py --ds design --out dist --data data.json --only 05-numbers
       - name: Draw the purple snake
         uses: Platane/snk/svg-only@v3
         with:
@@ -58,6 +58,6 @@ jobs:
           build_dir: dist
           author: Rozyar005 <rozyarjamalsaida@gmail.com>
           committer: Rozyar005 <rozyarjamalsaida@gmail.com>
-          commit_message: Redraw the dance card, the garden and the snake
+          commit_message: Redraw the dance card and the snake
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
