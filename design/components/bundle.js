@@ -189,6 +189,44 @@ R.petal=function(x,y,drop,dur,delay,col,sc){var q='--q1:'+n1(drop*.25)+'px;--q2:
 return '<g transform="translate('+x+' '+y+') scale('+(sc||1)+')"><g class="petal" style="'+q+';animation-duration:'+dur+'s;animation-delay:'+delay+'s;opacity:0">'+
 '<path d="M0,-7 C6,-7 8,0 3,6 C1.5,8 -1.5,8 -3,6 C-8,0 -6,-7 0,-7Z"'+F(col||'wisteria-200','stroke:'+V('wisteria-600')+';stroke-width:.4;stroke-opacity:.6')+'/><path d="M0,-4 Q.6,0 0,4"'+SK('wisteria-400',.4)+'/></g></g>';};
 
+/* Butterflies that wander through a picture's empty space and rest now and then, and petals drifting down.
+   R.FLUTTER holds, per picture, each butterfly's loop of [x, y, seconds to rest] and the petal shower.
+   Positions are picture coordinates: re-check them if a layout changes. */
+R.flight=function(pts,o){o=o||{};var n=pts.length,i,k,d='M'+pts[0][0]+','+pts[0][1],cum=[0],tot=0;
+function P(j){return pts[(j%n+n)%n];}
+for(i=0;i<n;i++){var a=P(i-1),b=P(i),c=P(i+1),e=P(i+2),c1=[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6],c2=[c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6],L=0,px=b[0],py=b[1];
+d+=' C'+n1(c1[0])+','+n1(c1[1])+' '+n1(c2[0])+','+n1(c2[1])+' '+c[0]+','+c[1];
+for(k=1;k<=24;k++){var t=k/24,u=1-t,x=u*u*u*b[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*c[0],y=u*u*u*b[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*c[1];L+=Math.hypot(x-px,y-py);px=x;py=y;}
+tot+=L;cum.push(tot);}
+var sp=o.speed||68,T=tot/sp,kp=[],kt=[],t0=0;pts.forEach(function(q){T+=q[2]||0;});
+for(i=0;i<n;i++){var f=cum[i]/tot;kp.push(f);kt.push(t0/T);if(pts[i][2]){t0+=pts[i][2];kp.push(f);kt.push(t0/T);}t0+=(cum[i+1]-cum[i])/sp;}
+kp.push(1);kt.push(1);
+function r4(v){return Math.min(1,Math.round(v*1e4)/1e4);}
+return '<g class="fly"><animateMotion dur="'+n1(T)+'s" begin="'+n1(-(o.offset||0)*T)+'s" repeatCount="indefinite" calcMode="linear" path="'+d+'" keyPoints="'+kp.map(r4).join(';')+'" keyTimes="'+kt.map(r4).join(';')+'"/>'+R.butterfly(o.scale||.65,true)+'</g>';};
+R.drift=function(o){var r=rng(o.seed),s='',i;
+for(i=0;i<o.n;i++)s+=R.petal(n1(o.x0+r()*(o.x1-o.x0)),n1(o.y0+r()*(o.y1-o.y0)),o.drop,n1(o.dur+r()*o.dur*.5),n1(-r()*o.dur*1.5),r()>.5?'wisteria-100':'wisteria-200',n1(o.sc+r()*.5));
+return s;};
+R.FLUTTER={
+header:{fly:[{pts:[[95,150,3],[230,186],[420,46],[612,186],[742,128,3],[690,96],[800,300],[700,474],[420,477],[150,476],[62,446,2.5],[46,300]],scale:1.15},
+             {pts:[[780,236,2.5],[668,200],[655,72],[745,42],[805,120]],scale:.9,offset:.45}]},
+intro:{fly:[{pts:[[150,232,3],[330,256],[560,258],[700,168,3],[762,92],[738,42],[480,46],[380,72],[280,112],[110,150]],scale:1.15}],
+       petals:{seed:41,n:6,x0:60,x1:770,y0:-20,y1:40,drop:300,dur:9,sc:1.1}},
+projects:{fly:[{pts:[[150,78,3],[255,140],[560,228,3],[648,312],[802,240],[790,110],[690,60],[420,14]],scale:1.15},
+               {pts:[[190,522,3],[60,452],[18,600],[560,836,3],[640,1062],[180,1112,3],[28,1000],[40,640]],scale:1.05,offset:.3},
+               {pts:[[652,1498,3],[560,1652],[720,1690],[810,1560],[812,1380],[200,1330,3],[470,1378],[560,1452]],scale:1.15,offset:.6}],
+          petals:{seed:43,n:16,x0:20,x1:810,y0:-20,y1:1400,drop:340,dur:10,sc:1.1}},
+toolkit:{fly:[{pts:[[205,905,3],[110,958],[40,820],[55,700],[90,575,3],[40,480],[240,812]],scale:1.15},
+              {pts:[[655,905,3],[780,980],[805,800],[752,575,3],[805,330],[765,165,2.5],[690,140],[800,420],[720,842]],scale:.95,offset:.5}],
+         petals:{seed:47,n:10,x0:30,x1:800,y0:-20,y1:900,drop:300,dur:10,sc:1}},
+numbers:{fly:[{pts:[[782,120,3],[737,190],[770,272,2.5],[690,362],[450,368],[200,366],[32,330],[28,140],[110,16],[420,14],[640,20],[735,40]],scale:1.05}],
+         petals:{seed:53,n:5,x0:30,x1:800,y0:-20,y1:60,drop:380,dur:10,sc:1}},
+signoff:{fly:[{pts:[[505,98,3],[420,160],[398,58],[580,40],[700,48],[762,140,3],[752,232],[600,175]],scale:1.15}],
+         petals:{seed:59,n:6,x0:50,x1:780,y0:-20,y1:40,drop:300,dur:9,sc:1.1}}};
+R.flutter=function(name){var c=R.FLUTTER[name],s='';if(!c)return s;
+if(c.petals)s+=R.drift(c.petals);
+(c.fly||[]).forEach(function(f){s+=R.flight(f.pts,f);});
+return s;};
+
 /* Butterfly at 0,0 (body vertical), wing span ~ 34 */
 R.butterfly=function(sc,flap){var c=flap?' class="flap ':' class="';sc=sc||1;
 var wingL='<path d="M0,-2 C-8,-16 -22,-18 -17,-5 C-15,1 -7,2 0,0Z"'+F('blush','stroke:'+V('wisteria-600')+';stroke-width:.6')+'/><path d="M0,1 C-10,3 -16,12 -9,15 C-4,16 -1,8 0,2Z"'+F('wisteria-200','stroke:'+V('wisteria-600')+';stroke-width:.6')+'/>'+
@@ -316,7 +354,7 @@ R.wisteria({x:722,y:28,len:110,seed:5,size:9.5,delay:.8,swayDelay:-5})+R.wisteri
 // drifting petals
 var r=rng(31);for(var i=0;i<9;i++){b+=R.petal(n1(40+r()*750),0,560,n1(9+r()*6),n1(-r()*14),r()>.5?'wisteria-100':'wisteria-200',n1(1.3+r()*.6));}
 b+=R.shimmer(p,'gs','<rect x="34" y="32" width="762" height="454" style="fill:none;stroke:#fff;stroke-width:2"/><path d="M200,59.5H630M200,64.5H630M200,154H630" style="stroke:#fff;stroke-width:3"/>',7,W,H);
-return svg(p,W,H,b,'Rozyar Jamal — Computer Engineer and Software Developer');};
+b+=R.flutter('header');return svg(p,W,H,b,'Rozyar Jamal — Computer Engineer and Software Developer');};
 
 /* Quill-writing: build a reveal path over the glyphs of a <text>, and send the quill along it */
 R.writeOn=function(root,textId,pathId,quillId,o){o=o||{};var t=root.querySelector('#'+textId),pa=root.querySelector('#'+pathId),q=root.querySelector('#'+quillId);if(!t||!pa)return;
@@ -338,7 +376,7 @@ b+=R.text(700,80,'Sulaymaniyah, Winter','greeting','ink-faint',{anchor:'end',ani
 lines.forEach(function(L,i){b+='<g class="cycle'+(i?'':' first')+'" style="animation-delay:'+(i*3.5)+'s">'+R.text(415,166,L,'lede','ink')+'</g>';});
 b+=R.text(415,220,'— a few true things, in turn —','greeting','ink-faint',{anim:'ink',delay:.8,size:24});
 b+=R.lavender(770,236,-62,170,7,.3)+R.lavender(776,244,-72,150,19,.5)+R.bow(716,214,.9)+'</g>';
-return svg(p,W,H,b,'A short letter: '+lines.join(' / '));};
+b+=R.flutter('intro');return svg(p,W,H,b,'A short letter: '+lines.join(' / '));};
 
 /* 03 — projects: four paper objects, staggered */
 R.PROJECTS=[
@@ -369,7 +407,7 @@ list.forEach(function(P,i){var g=geo[i%5],x=g.x,w=744,left=i%2===0,tx=left?x+40:
  if(P.kind==='plate')s+='<ellipse cx="'+vx+'" cy="'+vy+'" rx="92" ry="64"'+SK('gilt',1.2)+'/>'+R.heart(p,vx-80,vy+10,160)+R.text(vx,vy+52,'Fig. 1 — lub · dub','greeting','ink-faint',{size:15});
  b+='<g class="rise" style="animation-delay:'+(.2+i*.18)+'s"><g transform="rotate('+g.rot+' '+(x+w/2)+' '+(y+h/2)+')">'+s+'</g></g>';});
 H=Y+10;
-return svg(p,W,H,b,'Works of note: '+list.map(function(x){return x.title;}).join(', '));};
+b+=R.flutter('projects');return svg(p,W,H,b,'Works of note: '+list.map(function(x){return x.title;}).join(', '));};
 
 /* 04 — toolkit: a cabinet of cameos */
 R.TOOLKIT=[
@@ -394,7 +432,7 @@ b+=R.lavender(800,H-22,-34,150,61,.4)+R.lavender(790,H-20,-22,140,63,.6)+R.bow(7
 R.TOOLKIT.forEach(function(row,ri){var y=160+ri*rowH,items=row[1],pitch=92,x0=415-(items.length-1)*pitch/2;
  b+=R.rule(p,110,300,y+2,'plain')+R.rule(p,530,720,y+2,'plain')+R.text(415,y+10,row[0].toUpperCase(),'kicker','royal',{size:20});
  items.forEach(function(it,k){b+=R.cameo(p,x0+k*pitch,y+66,it[0],it[1],it[2],n1(.3+ri*.25+k*.05));});});
-return svg(p,W,H,b,'Toolkit: '+R.TOOLKIT.map(function(r){return r[0]+': '+r[1].map(function(i){return i[0];}).join(', ');}).join('; '));};
+b+=R.flutter('toolkit');return svg(p,W,H,b,'Toolkit: '+R.TOOLKIT.map(function(r){return r[0]+': '+r[1].map(function(i){return i[0];}).join(', ');}).join('; '));};
 
 /* 05 — numbers: the dance card */
 R.numbers=function(d){d=d||{total:2855,totalSince:'since Oct 2024',current:149,currentRange:'Jul 18 – Dec 13',longest:149,longestRange:'Jul 18 – Dec 13'};
@@ -421,7 +459,7 @@ b+='<g class="pend" style="transform-origin:700px 40px"><path d="M700,40 C712,90
 '<path d="M-5,120 L0,140 L5,120Z"'+F('paper-blush','stroke:'+V('gilt-shadow')+';stroke-width:.6')+'/><path d="M-1.4,134 L0,140 L1.4,134Z"'+F('ink')+'/></g>'+
 '<path d="M700,40 m-6,0 l-4,26 m8,-26 l0,28 m6,-28 l4,26"'+SK('blush',1.6)+'/><circle cx="700" cy="40" r="6"'+F('lilac','stroke:'+V('wisteria-600')+';stroke-width:.6')+'/></g>';
 b+=R.wisteria({x:780,y:0,len:220,seed:44,size:11,delay:.2})+R.lavender(812,372,-34,150,71,.4)+R.lavender(822,374,-22,140,73,.6);
-return svg(p,W,H,b,'Dance card: '+d.total+' total contributions '+d.totalSince+'; current streak '+d.current+' days ('+d.currentRange+'); longest streak '+d.longest+' days');};
+b+=R.flutter('numbers');return svg(p,W,H,b,'Dance card: '+d.total+' total contributions '+d.totalSince+'; current streak '+d.current+' days ('+d.currentRange+'); longest streak '+d.longest+' days');};
 
 /* 06 — the contribution garden. days: array of {date:'YYYY-MM-DD',count} oldest→newest, ending today */
 R.sampleDays=function(){var r=rng(77),out=[],end=new Date(Date.UTC(2026,11,13)),i,raw=[];
@@ -485,7 +523,7 @@ b+=R.rule(p,110,470,206,'lozenge');
 if(o.ps!==false)b+=R.text(110,244,'P.S. — presently learning Kubernetes, Flux & Argo CD.','greeting','plum',{anchor:'start',anim:'ink',delay:3.4,size:22});
 b+=R.lavender(560,250,-30,170,91,.2)+R.lavender(574,254,-14,150,93,.4);
 b+=R.seal(p,660,150,46,'R',{ribbon:1,delay:3.1,seed:12});
-return svg(p,W,H,b,'Yours truly, Rozyar');};
+b+=R.flutter('signoff');return svg(p,W,H,b,'Yours truly, Rozyar');};
 
 /* design-system cover helper: nothing here — the cover is plain shapes */
 window.Regency=R;})();
